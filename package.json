@@ -1,0 +1,1 @@
+{ "name": "chavaru-part3", "private": true, "scripts": { "check": "node check.mjs", "suara": "node buat-suara.mjs", "subtitle": "node buat-subtitle.mjs", "tabrakan": "node tabrakan.mjs 1", "render": "node render.mjs frames 0-3839" }, "dependencies": { "playwright-core": "^1.50.0" } }

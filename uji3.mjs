@@ -1,0 +1,5 @@
+// node uji3.mjs folder : stills uji suasana Part 3 (hujan, lentera). VW=lebar
+import fs from 'fs'; import { buka } from './peramban.mjs';
+const o = process.argv[2] || 'uji3', HL = { hujan: 1, lentera: [[1.56, 1.72, -2.8, 7], [-1.56, 1.72, 2.3, 7]], terang: .7 };
+const L = [[1010, { D: HL }], [740, { D: HL }], [1010, { D: { ...HL, lentera: [[1.56, 1.72, -2.8, 9], [-1.56, 1.72, -7.9, 9]] }, kam: { pos: [-.6, 2.5, 3.4], lihat: [.55, 1.15, -4], fov: 52 }, jarak: 5 }], [3160, { D: { ...HL, lentera: [[1.56, 1.72, -2.8, 9], [1.56, 1.72, 2.3, 9]] }, kam: { pos: [4.6, 1.0, 3.6], lihat: [1.7, .75, -2.4], fov: 46 }, jarak: 6 }]];
+fs.mkdirSync(o, { recursive: true }); const { pg, tutup } = await buka('w=' + (process.env.VW || 1080)); let i = 0; for (const [f, q] of L) { const d = await pg.evaluate(([f, q]) => { window.UJI3(f, q); return document.getElementById('c').toDataURL('image/jpeg', .95); }, [f, q]); fs.writeFileSync(`${o}/f${String(i++).padStart(4, '0')}.jpg`, Buffer.from(d.split(',')[1], 'base64')); } await tutup();
